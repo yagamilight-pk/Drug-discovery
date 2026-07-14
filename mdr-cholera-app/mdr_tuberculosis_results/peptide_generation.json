@@ -1,0 +1,22 @@
+{
+  "target": "I6Y4D2",
+  "source": "curated_AMP_database",
+  "candidates": [
+    {
+      "id": "AMP_001",
+      "sequence": "KWKLFKKIGAVLKVL",
+      "name": "Tuberculosis-AMP-1"
+    },
+    {
+      "id": "AMP_002",
+      "sequence": "RLFDKIRQVIRKFL",
+      "name": "Tuberculosis-AMP-2"
+    },
+    {
+      "id": "AMP_003",
+      "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+      "name": "Tuberculosis-AMP-3"
+    }
+  ],
+  "mechanism": "Outer membrane permeabilization + efflux inhibition"
+}

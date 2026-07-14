@@ -16,6 +16,7 @@ from src.validators import (
     validate_admet_score,
     validate_pipeline_config,
     validate_step_output,
+    validate_target_integrity,
 )
 
 
@@ -99,18 +100,18 @@ class TestADMETScoreValidation:
 
 class TestPipelineConfigValidation:
     def test_valid_config(self):
-        config = {"disease": "cholera", "target": "tcpA", "num_peptides": 5}
+        config = {"disease": "tuberculosis", "target": "rpoB", "num_peptides": 5}
         results = validate_pipeline_config(config)
         assert all(r.valid for r in results)
 
     def test_missing_field(self):
-        config = {"disease": "cholera"}
+        config = {"disease": "tuberculosis"}
         results = validate_pipeline_config(config)
         failed = [r for r in results if not r.valid]
         assert len(failed) > 0
 
     def test_invalid_peptide_count(self):
-        config = {"disease": "cholera", "target": "tcpA", "num_peptides": 100}
+        config = {"disease": "tuberculosis", "target": "rpoB", "num_peptides": 100}
         results = validate_pipeline_config(config)
         range_check = [r for r in results if r.field == "num_peptides_range"]
         assert len(range_check) == 1
@@ -131,8 +132,26 @@ class TestStepOutputValidation:
     def test_docking_output(self):
         output = {
             "docking": [
-                {"peptide_id": "AMP_001", "binding_affinity_kcal_mol": -8.5},
-                {"peptide_id": "AMP_002", "binding_affinity_kcal_mol": -7.2},
+                {
+                    "peptide_id": "AMP_001",
+                    "binding_affinity_kcal_mol": -8.5,
+                    "center_x": 10.0,
+                    "center_y": 10.0,
+                    "center_z": 10.0,
+                    "size_x": 20.0,
+                    "size_y": 20.0,
+                    "size_z": 20.0
+                },
+                {
+                    "peptide_id": "AMP_002",
+                    "binding_affinity_kcal_mol": -7.2,
+                    "center_x": 10.0,
+                    "center_y": 10.0,
+                    "center_z": 10.0,
+                    "size_x": 20.0,
+                    "size_y": 20.0,
+                    "size_z": 20.0
+                },
             ]
         }
         results = validate_step_output("molecular_docking", output)
@@ -151,3 +170,28 @@ class TestStepOutputValidation:
     def test_empty_output_fails(self):
         results = validate_step_output("peptide_generation", {"candidates": []})
         assert any(not r.valid for r in results)
+
+
+class TestTargetIntegrityValidation:
+    def test_valid_target(self):
+        seq = "M" * 200
+        result = validate_target_integrity(seq)
+        assert result.valid
+
+    def test_too_short_target(self):
+        seq = "M" * 100
+        result = validate_target_integrity(seq)
+        assert not result.valid
+        assert "length" in result.message.lower() or "short" in result.message.lower()
+
+    def test_too_long_target(self):
+        seq = "M" * 500
+        result = validate_target_integrity(seq)
+        assert not result.valid
+        assert "length" in result.message.lower() or "long" in result.message.lower()
+
+    def test_invalid_chars(self):
+        seq = "M" * 200 + "X1"
+        result = validate_target_integrity(seq)
+        assert not result.valid
+        assert "invalid" in result.message.lower()

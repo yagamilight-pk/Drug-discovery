@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Run Pipeline — Main entry point for the MDR Cholera Drug Discovery Pipeline.
+Run Pipeline — Main entry point for the Multi-Agent Drug Discovery Platform.
 
 Usage:
-    python scripts/run_pipeline.py --disease cholera --target tcpA --peptides 5
+    python scripts/run_pipeline.py --disease tuberculosis --target rpoB --peptides 5
     python scripts/run_pipeline.py --help
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.pipeline import MDRCholeraPipeline
+from src.pipeline import MDRDiscoveryPipeline
 from src.paper_generator import PaperGenerator
 from src.storage import StorageManager
 from src.validators import validate_step_output
@@ -33,24 +33,27 @@ logger = logging.getLogger("run_pipeline")
 
 def main():
     parser = argparse.ArgumentParser(
-        description="MDR Cholera Drug Discovery Pipeline",
+        description="Multi-Agent Drug Discovery Pipeline",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python scripts/run_pipeline.py
-  python scripts/run_pipeline.py --target tcpA --peptides 3
-  python scripts/run_pipeline.py --output ./my_results --no-paper
+  python scripts/run_pipeline.py --disease tuberculosis --target rpoB
+  python scripts/run_pipeline.py --disease malaria --target PfKelch13 --peptides 3
+  python scripts/run_pipeline.py --disease cancer --target EGFR --output ./my_results --no-paper
         """,
     )
-    parser.add_argument("--disease", default="cholera", help="Disease target (default: cholera)")
-    parser.add_argument("--target", default="tcpA", help="Protein target (default: tcpA)")
+    parser.add_argument("--disease", required=True, help="Disease target (e.g., tuberculosis, malaria, cancer)")
+    parser.add_argument("--target", required=True, help="Protein target gene symbol (e.g., rpoB, PfKelch13, EGFR)")
     parser.add_argument("--peptides", type=int, default=5, help="Number of peptides to generate (default: 5)")
-    parser.add_argument("--output", default="./mdr_cholera_results", help="Output directory")
+    parser.add_argument("--output", default=None, help="Output directory")
     parser.add_argument("--no-paper", action="store_true", help="Skip paper generation")
     parser.add_argument("--no-validate", action="store_true", help="Skip output validation")
     parser.add_argument("--resume", action="store_true", help="Resume from last checkpoint")
 
     args = parser.parse_args()
+
+    if args.output is None:
+        args.output = f"./mdr_{args.disease.lower()}_results"
 
     # Generate run ID
     run_id = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
@@ -69,7 +72,7 @@ Examples:
     storage.create_run(run_id, args.disease, args.target, args.peptides)
 
     # Initialize pipeline
-    pipeline = MDRCholeraPipeline(output_dir=args.output)
+    pipeline = MDRDiscoveryPipeline(output_dir=args.output)
 
     # Clear checkpoint if not resuming
     if not args.resume and pipeline.checkpoint.path.exists():
@@ -118,6 +121,28 @@ Examples:
         for step_name, step_data in results.items():
             if not step_name.startswith("_"):
                 storage.save_step(run_id, step_name, step_data)
+
+        # Save structured telemetry results for CARD, STRING, Lens, VFDB, ESM-2, SwissADME, and ProTox-3 to DuckDB
+        if "genome_analysis" in results:
+            card_data = results["genome_analysis"].get("card_resistome", [])
+            string_data = results["genome_analysis"].get("string_interactome", [])
+            vfdb_data = results["genome_analysis"].get("vfdb_virulence", [])
+            storage.save_card_resistome(run_id, card_data)
+            storage.save_string_interactome(run_id, string_data)
+            storage.save_vfdb_virulence(run_id, vfdb_data)
+
+        if "peptide_generation" in results:
+            esm2_data = results["peptide_generation"].get("esm2_scores", [])
+            storage.save_esm2_scores(run_id, esm2_data)
+            
+        if "admet_screening" in results:
+            lens_data = block_data = results["admet_screening"].get("lens_patentability", [])
+            storage.save_lens_patentability(run_id, lens_data)
+            
+            swiss_data = results["admet_screening"].get("swiss_adme", [])
+            protox_data = results["admet_screening"].get("protox_toxicology", [])
+            storage.save_swiss_adme(run_id, swiss_data)
+            storage.save_protox3_toxicology(run_id, protox_data)
 
         storage.complete_run(run_id, str(results_path), results.get("_meta"))
 

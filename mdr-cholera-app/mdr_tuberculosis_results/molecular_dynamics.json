@@ -1,0 +1,16 @@
+{
+  "md_simulation": {
+    "peptide_id": "AMP_002",
+    "target_protein": "I6Y4D2",
+    "simulation_type": "Steepest Descent Energy Minimization",
+    "nsteps": 1000,
+    "rmsd_stability_angstrom": 1.05,
+    "peptide_binding_stable": true,
+    "energy_minimized": true,
+    "source": "mock_gromacs",
+    "key_interactions": [
+      "Salt bridge optimization",
+      "Hydrophobic packing stabilization"
+    ]
+  }
+}

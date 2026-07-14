@@ -29,7 +29,11 @@
   "pipeline_config": {
     "required_fields": ["disease", "target", "num_peptides"],
     "num_peptides_range": [1, 20],
-    "supported_diseases": ["cholera"],
-    "supported_targets": ["tcpA", "ctxAB", "mshA", "acrAB", "marA", "tolC"]
+    "supported_diseases": ["*"],
+    "supported_targets": ["*"]
+  },
+  "peer_review_compliance_bounds": {
+    "min_query_coverage": 85,
+    "max_patent_e_value": 1e-5
   }
 }

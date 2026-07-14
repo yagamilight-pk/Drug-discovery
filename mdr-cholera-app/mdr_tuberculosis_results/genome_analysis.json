@@ -1,0 +1,160 @@
+{
+  "virulence_genes": {
+    "msl3": {
+      "function": "Mycolipanoate synthase",
+      "locus": "MSL3_MYCTU",
+      "essentiality": "high"
+    },
+    "gyrA1": {
+      "function": "DNA gyrase subunit A",
+      "locus": "GYRA_MYCBP",
+      "essentiality": "high"
+    },
+    "panD": {
+      "function": "Aspartate 1-decarboxylase",
+      "locus": "PAND_MYCTA",
+      "essentiality": "high"
+    },
+    "I6Y4D2": {
+      "function": "N-acetylmuramoyl-L-alanine amidase Rv3717",
+      "locus": "PEPAM_MYCTU",
+      "essentiality": "high"
+    },
+    "prpC": {
+      "function": "2-methylcitrate synthase",
+      "locus": "PRPC_MYCTU",
+      "essentiality": "high"
+    }
+  },
+  "organism": "Mycobacterium tuberculosis",
+  "taxon_id": "1773",
+  "pipeline_ready": true,
+  "target_protein": {
+    "accession": "I6Y4D2",
+    "entry_name": "PEPAM_MYCTU",
+    "protein_name": "N-acetylmuramoyl-L-alanine amidase Rv3717",
+    "gene_name": "unknown",
+    "sequence": "MIVGVLVAAATPIISSASATPANIAGMVVFIDPGHNGANDASIGRQVPTGRGGTKNCQASGTSTNSGYPEHTFTWETGLRLRAALNALGVRTALSRGNDNALGPCVDERANMANALRPNAIVSLHADGGPASGRGFHVNYSAPPLNAIQAGPSVQFARIMRDQLQASGIPKANYIGQDGLYGRSDLAGLNLAQYPSILVELGNMKNPADSALMESAEGRQKYANALVRGVAGFLATQGQAR",
+    "source": "UniProtKB Taxon Search"
+  },
+  "target_disease_association": {
+    "disease_id": "MONDO_0018076",
+    "disease_name": "tuberculosis",
+    "association_score": 47.875,
+    "source": "Open Targets Platform API"
+  },
+  "card_resistome": [
+    {
+      "gene_name": "varG",
+      "aro_accession": "ARO:3003932",
+      "drug_class": "carbapenem; cephalosporin; penem",
+      "resistance_mechanism": "antibiotic inactivation"
+    },
+    {
+      "gene_name": "vchA",
+      "aro_accession": "ARO:3000024",
+      "drug_class": "macrolide",
+      "resistance_mechanism": "antibiotic efflux"
+    },
+    {
+      "gene_name": "crp",
+      "aro_accession": "ARO:3003513",
+      "drug_class": "fluoroquinolone; tetracycline; penam",
+      "resistance_mechanism": "antibiotic efflux"
+    }
+  ],
+  "string_interactome": [
+    {
+      "protein_a": "I6Y4D2",
+      "protein_b": "tcpB",
+      "network_score": 0.68,
+      "combined_score": 0.68
+    },
+    {
+      "protein_a": "I6Y4D2",
+      "protein_b": "tcpF",
+      "network_score": 0.68,
+      "combined_score": 0.68
+    },
+    {
+      "protein_a": "I6Y4D2",
+      "protein_b": "tcpC",
+      "network_score": 0.55,
+      "combined_score": 0.55
+    }
+  ],
+  "crossref_preprints": [
+    {
+      "doi": "10.26226/morressier.56d6be70d462b80296c96f4b",
+      "title": "Spoligotypes of Mycobacterium tuberculosis isolated from tuberculosis patients in Odessa, Ukraine",
+      "authors": "Jose Dominguez",
+      "source": "Morressier",
+      "year": "2020"
+    },
+    {
+      "doi": "10.26226/morressier.56d6be70d462b80296c96f1f",
+      "title": "Activity of anti-tuberculosis drugs against latent nutrient-deprived Mycobacterium tuberculosis",
+      "authors": "Elena Portell",
+      "source": "Morressier",
+      "year": "2020"
+    },
+    {
+      "doi": "10.21203/rs.3.rs-527048/v1",
+      "title": "Prevalence of Mycobacterium Tuberculosis and Rifampicin-Resistant Tuberculosis Among Tuberculosis Presumptive Adults in Northern Ethiopia, 2016-2019",
+      "authors": "Tsehaye Asmelash Dejene, Genet Gebrehiwet Hailu, Araya Gebreyesus Wasihun",
+      "source": "Springer Science and Business Media LLC",
+      "year": "2021"
+    },
+    {
+      "doi": "10.21203/rs.3.rs-3472920/v1",
+      "title": "Diagnostic value of urinary routine, renal function, tuberculosis antibody test, and t-cell spot tests for tuberculosis infection in urinary tuberculosis",
+      "authors": "yanyan li, yachun Wang, lukuan wei, wei wang",
+      "source": "Research Square Platform LLC",
+      "year": "2023"
+    },
+    {
+      "doi": "10.26226/morressier.5ad774dcd462b80296ca676f",
+      "title": "04 / A CASE OF CONGENITAL TUBERCULOSIS BORN FROM A MOTHER WITH PULMONARY TUBERCULOSIS",
+      "authors": "Hoan Jong Lee",
+      "source": "Morressier",
+      "year": "2020"
+    }
+  ],
+  "clinical_trials": [
+    {
+      "nct_id": "NCT01768273",
+      "title": "A Phase 1, Open-label, Multi-Dose Study to Assess Pharmacokinetic Interaction Between PA-824 and Midazolam",
+      "sponsor": "Global Alliance for TB Drug Development",
+      "status": "COMPLETED"
+    },
+    {
+      "nct_id": "NCT05633056",
+      "title": "Adaptive Evaluation of mHealth and Conventional Adherence Support Interventions to Optimize Outcome With New Treatment Regimens for Drug-resistant Tuberculosis and HIV in South Africa",
+      "sponsor": "Columbia University",
+      "status": "RECRUITING"
+    },
+    {
+      "nct_id": "NCT01779102",
+      "title": "A Phase II/III Trial Investigating if Concomitant Injections of the Diagnostic Agents C-Tb and 2 T.U Tuberculin PPD RT 23 SSI Affect the Induration Responses in Combination With a Safety Assessment of C-Tb",
+      "sponsor": "Statens Serum Institut",
+      "status": "COMPLETED"
+    },
+    {
+      "nct_id": "NCT01689831",
+      "title": "Dose Comparison Study of Tuberculin Purified Protein Derivative (PPD)With Standard Tuberculin Purified Protein Derivative.",
+      "sponsor": "JHP Pharmaceuticals LLC",
+      "status": "UNKNOWN"
+    },
+    {
+      "nct_id": "NCT02389322",
+      "title": "Phase IIb Clinical Study of Recombinant Mycobacterium Tuberculosis Allergen ESAT6-CFP10 on Healthy People Aged 18-65,Adopting Randomized Blinded and Parallel Controlled Method",
+      "sponsor": "Anhui Zhifei Longcom Biologic Pharmacy Co., Ltd.",
+      "status": "COMPLETED"
+    }
+  ],
+  "pdb_matches": [
+    "1TCP",
+    "2VBC"
+  ],
+  "downloaded_pdb": "mdr_tuberculosis_results\\1TCP.pdb"
+}

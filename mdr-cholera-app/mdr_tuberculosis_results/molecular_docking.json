@@ -1,0 +1,52 @@
+{
+  "docking": [
+    {
+      "peptide_id": "AMP_002",
+      "sequence": "RLFDKIRQVIRKFL",
+      "target": "I6Y4D2",
+      "binding_affinity_kcal_mol": -7.9,
+      "rmsd_angstrom": 1.25,
+      "predicted_pose": "pose_AMP_002.pdb",
+      "passes_threshold": true,
+      "source": "mock_vina",
+      "center_x": 10.0,
+      "center_y": 10.0,
+      "center_z": 10.0,
+      "size_x": 20.0,
+      "size_y": 20.0,
+      "size_z": 20.0
+    },
+    {
+      "peptide_id": "AMP_003",
+      "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+      "target": "I6Y4D2",
+      "binding_affinity_kcal_mol": -7.8,
+      "rmsd_angstrom": 1.4,
+      "predicted_pose": "pose_AMP_003.pdb",
+      "passes_threshold": true,
+      "source": "mock_vina",
+      "center_x": 10.0,
+      "center_y": 10.0,
+      "center_z": 10.0,
+      "size_x": 20.0,
+      "size_y": 20.0,
+      "size_z": 20.0
+    },
+    {
+      "peptide_id": "AMP_001",
+      "sequence": "KWKLFKKIGAVLKVL",
+      "target": "I6Y4D2",
+      "binding_affinity_kcal_mol": -7.75,
+      "rmsd_angstrom": 1.1,
+      "predicted_pose": "pose_AMP_001.pdb",
+      "passes_threshold": true,
+      "source": "mock_vina",
+      "center_x": 10.0,
+      "center_y": 10.0,
+      "center_z": 10.0,
+      "size_x": 20.0,
+      "size_y": 20.0,
+      "size_z": 20.0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "compounds": [
+    {
+      "smiles": "Cc1cn(C2C=CC(COC(=O)CN3CCNCC3)O2)c(=O)[nH]c1=O",
+      "molecular_weight": 350.38,
+      "logp": -1.25,
+      "hbd": 2,
+      "hba": 7,
+      "rotatable_bonds": 5,
+      "lipinski_violations": 0,
+      "drug_like": true,
+      "chembl_id": "CHEMBL174698",
+      "pref_name": "ChEMBL Compound CHEMBL174698",
+      "assay_description": "Antimycobacterial activity against Mycobacterium tuberculosis strain H37Rv; NT = not tested",
+      "bioactivity": "unknown %"
+    },
+    {
+      "smiles": "Cc1cn([C@H]2C=C[C@@H](CO)O2)c(=O)[nH]c1=O",
+      "molecular_weight": 224.22,
+      "logp": -0.71,
+      "hbd": 2,
+      "hba": 4,
+      "rotatable_bonds": 2,
+      "lipinski_violations": 0,
+      "drug_like": true,
+      "chembl_id": "CHEMBL991",
+      "pref_name": "STAVUDINE",
+      "assay_description": "Antimycobacterial activity against Mycobacterium tuberculosis strain H37Rv",
+      "bioactivity": "0.0 %"
+    },
+    {
+      "smiles": "NNC(=O)c1ccc(O)cc1",
+      "molecular_weight": 152.15,
+      "logp": -0.0,
+      "hbd": 3,
+      "hba": 3,
+      "rotatable_bonds": 1,
+      "lipinski_violations": 0,
+      "drug_like": true,
+      "chembl_id": "CHEMBL124267",
+      "pref_name": "ChEMBL Compound CHEMBL124267",
+      "assay_description": "Minimum inhibitory concentration against Mycobacterium tuberculosis var. bovis strain at 310K, with value expressed as pMIC i.e. -log of MIC (ug/mL).",
+      "bioactivity": "1.92 "
+    },
+    {
+      "smiles": "NNC(=O)c1cscn1",
+      "molecular_weight": 143.17,
+      "logp": -0.25,
+      "hbd": 2,
+      "hba": 4,
+      "rotatable_bonds": 1,
+      "lipinski_violations": 0,
+      "drug_like": true,
+      "chembl_id": "CHEMBL341477",
+      "pref_name": "ChEMBL Compound CHEMBL341477",
+      "assay_description": "Minimum inhibitory concentration against Mycobacterium tuberculosis var. bovis strain at 310K, with value expressed as pMIC i.e. -log of MIC (ug/mL).",
+      "bioactivity": "1.82 "
+    },
+    {
+      "smiles": "COC1/C=C/OC2(C)Oc3c(C)c(O)c4c(O)c(c5scnc5c4c3C2=O)NC(=O)/C(C)=C\\C=C\\C(C)C(O)C(C)C(O)C(C)C(O)C1C",
+      "molecular_weight": 696.82,
+      "logp": 5.09,
+      "hbd": 6,
+      "hba": 12,
+      "rotatable_bonds": 1,
+      "lipinski_violations": 4,
+      "drug_like": false,
+      "chembl_id": "CHEMBL407311",
+      "pref_name": "ChEMBL Compound CHEMBL407311",
+      "assay_description": "In vitro antibacterial activity of compound against Mycobacterium tuberculosis H37Rv ATCC 9660",
+      "bioactivity": "0.5 ug.mL-1"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from src.core.prompt_adapter import PromptAdapter
+
 logger = logging.getLogger(__name__)
 
 
@@ -116,6 +118,7 @@ class LLMManager:
         self._current: Optional[ModelConfig] = None
         self._request_log: List[Dict[str, Any]] = []
         self._log_path = log_path
+        self._prompt_adapter = PromptAdapter(model_family="gemini")
 
     # -- Model selection ---------------------------------------------------
 
@@ -158,7 +161,25 @@ class LLMManager:
         Currently returns a mock response — plug in real API calls as
         API keys become available.
         """
+        previous_model = self._current
         model = self.select_model()
+
+        # On model switch, update adapter and compress context
+        if previous_model and previous_model != model:
+            self._prompt_adapter.adapt_for_model(model.provider)
+            logger.info(
+                "Model failover %s → %s — applying context compression",
+                previous_model.name, model.name,
+            )
+
+        # Compress prompt if approaching context window limit
+        prompt_tokens = self._prompt_adapter.estimate_tokens(prompt)
+        if prompt_tokens > int(model.context_window * 0.8):
+            # Wrap prompt in message format for compression
+            messages = [{"role": "user", "content": prompt}]
+            compressed = self._prompt_adapter.compress_context(messages, model.context_window)
+            prompt = compressed[0].get("content", prompt) if compressed else prompt
+            logger.info("Prompt compressed: %d → %d estimated tokens", prompt_tokens, self._prompt_adapter.estimate_tokens(prompt))
 
         entry = {
             "timestamp": time.time(),

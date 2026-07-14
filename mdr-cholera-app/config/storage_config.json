@@ -6,7 +6,7 @@
   },
   "results": {
     "type": "json_files",
-    "path": "./mdr_cholera_results",
+    "path": "./mdr_results",
     "description": "Per-run result files and snapshots"
   },
   "backup": {

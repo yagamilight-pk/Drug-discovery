@@ -36,20 +36,20 @@ class TestDatabaseInit:
 
 class TestPipelineRuns:
     def test_create_and_get_run(self, storage):
-        storage.create_run("run_001", "cholera", "tcpA", 5)
+        storage.create_run("run_001", "tuberculosis", "rpoB", 5)
         runs = storage.get_runs()
         assert len(runs) == 1
         assert runs[0]["run_id"] == "run_001"
         assert runs[0]["status"] == "running"
 
     def test_complete_run(self, storage):
-        storage.create_run("run_002", "cholera", "tcpA", 3)
+        storage.create_run("run_002", "tuberculosis", "rpoB", 3)
         storage.complete_run("run_002", "/path/to/results.json", {"elapsed": 42})
         runs = storage.get_runs()
         assert runs[0]["status"] == "complete"
 
     def test_fail_run(self, storage):
-        storage.create_run("run_003", "cholera", "tcpA", 5)
+        storage.create_run("run_003", "tuberculosis", "rpoB", 5)
         storage.fail_run("run_003", "Test error")
         runs = storage.get_runs()
         assert runs[0]["status"] == "failed"
@@ -57,12 +57,12 @@ class TestPipelineRuns:
 
 class TestStepResults:
     def test_save_step(self, storage):
-        storage.create_run("run_004", "cholera", "tcpA", 5)
+        storage.create_run("run_004", "tuberculosis", "rpoB", 5)
         storage.save_step("run_004", "genome_analysis", {"genes": 6})
         # No error = success (we don't expose a get_steps method yet)
 
     def test_save_step_error(self, storage):
-        storage.create_run("run_005", "cholera", "tcpA", 5)
+        storage.create_run("run_005", "tuberculosis", "rpoB", 5)
         storage.save_step_error("run_005", "docking", "Vina not found")
 
 

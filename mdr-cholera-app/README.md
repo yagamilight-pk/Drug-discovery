@@ -1,6 +1,6 @@
-# MDR Cholera Drug Discovery Pipeline
+# MDR Multi-Agent Drug Discovery Swarm Engine
 
-Production-grade computational drug discovery pipeline for identifying novel antimicrobial peptides against multidrug-resistant *Vibrio cholerae*.
+Production-grade, pathogen-agnostic computational drug discovery swarm engine for identifying novel antimicrobial peptides against multidrug-resistant bacterial pathogens.
 
 ## Quick Start
 
@@ -16,35 +16,34 @@ cp .env.example .env.local
 python scripts/init_database.py
 
 # 4. Run pipeline
-python scripts/run_pipeline.py --disease cholera --target tcpA --peptides 5
+python scripts/run_pipeline.py --disease tuberculosis --target rpoB --peptides 5
 
 # 5. Check results
-cat mdr_cholera_results/mdr_cholera_results.json
+cat mdr_results/results.json
 ```
 
 ## Pipeline Steps
 
-| Step | Tool | Input | Output |
-|------|------|-------|--------|
-| 1 | BioPython | V. cholerae genome | Virulence factors (tcpA, ctxAB, acrAB) |
-| 2 | RDKit | Reference compounds | Drug-likeness scores |
-| 3 | EDEN / LLM | Target protein | Peptide candidates |
-| 4 | AlphaFold2 / Boltz | Peptide sequences | 3D structures (.pdb) |
-| 5 | AutoDock Vina | Peptides + proteins | Binding affinities (kcal/mol) |
-| 6 | Inductive Bio / RDKit | Peptides | ADMET properties |
-| 7 | GROMACS | Top peptide | Molecular dynamics simulation |
-| 8 | Claude / Gemini | All results | Research paper (.docx, .html) |
+| Step | Tool / Agent | Input | Output |
+|------|--------------|-------|--------|
+| 1 | Investigator Agent | Pathogen genome / taxonomy | Virulence factors, disease profile, targets |
+| 2 | Chemist Agent | Reference compounds | Drug-likeness, SMILES generation |
+| 3 | Chemist Agent | Target protein | Peptide candidates generation |
+| 4 | Chemist Agent | Peptide sequences | 3D structures (.pdb) via Boltz/AlphaFold |
+| 5 | Chemist Agent | Peptides + proteins | Binding affinities via AutoDock Vina |
+| 6 | Legal/IP Agent | Peptides | ADMET properties & FTO patent search |
+| 7 | Chemist Agent | Top peptide | Molecular dynamics simulation (GROMACS) |
+| 8 | Master Manager Agent | All results | Research paper (.docx, .html) via LLM validation |
 
 ## Project Structure
 
 ```
-mdr-cholera-app/
-├── src/                 # Core Python package
-├── tasks/               # Antigravity task definitions (9 files)
-├── config/              # Configuration (LLM, MCP, storage, validation)
-├── schemas/             # JSON schemas for data validation
-├── scripts/             # Entry points and utilities
-├── tests/               # Test suite
+mdr-discovery-app/
+├── src/                 # Core Python package (agents, database, prompt adapter, etc.)
+├── config/              # Configuration (LLM, storage, validation rules)
+├── schemas/             # Pydantic v2 data contracts and hardware limits
+├── scripts/             # Entry points, bootstrap, and setup utilities
+├── tests/               # Pytest test suite
 ├── research-vault/      # Obsidian knowledge vault
 ├── requirements.txt     # Python dependencies
 ├── .env.example         # API key template
@@ -53,17 +52,18 @@ mdr-cholera-app/
 
 ## Architecture
 
-- **LLM Orchestration**: Auto-fallback chain (Gemini → Claude → ChatGPT → Local)
-- **Storage**: SQLite for structured data, JSON snapshots per run
-- **Validation**: Every pipeline step validated (FASTA, PDB, ADMET ranges)
-- **Checkpoints**: Resume from any step on failure
-- **Paper Generation**: Auto-generated Word (.docx) and HTML reports
+- **Multi-Agent Swarm**: MasterManager, Investigator, Chemist, and Legal/IP agents communicating via a central Blackboard state.
+- **Context Compression**: Auto-fallback and sliding-window context compression in the prompt adapter.
+- **Analytical Telemetry**: Centralized writer queue pattern for DuckDB to avoid file-level write collisions.
+- **Validation**: Programmatic target integrity and scientific falsification checks.
+- **Checkpoints**: Step-level checkpointing for fault-tolerant execution.
+- **Paper Generation**: Automatically generated Word (.docx) and HTML reports with 3D WebGL visualizations.
 
 ## Requirements
 
 - Python 3.11+
 - Optional: RDKit, BioPython, AutoDock Vina, GROMACS, AlphaFold2
-- All tools have graceful fallbacks — pipeline runs with mock data if tools are missing
+- Graceful fallbacks and mock simulation options for all biological/computational tasks.
 
 ## License
 

@@ -33,6 +33,36 @@ class ValidationResult:
         return self.valid
 
 
+def validate_target_integrity(sequence: str, min_len: int = 150, max_len: int = 400) -> ValidationResult:
+    """Validate target sequence integrity.
+
+    Rules:
+      - Feature length between 150 and 400 amino acids
+      - Enforce standard IUPAC canonical amino acid characters
+    """
+    clean = sequence.upper().replace("-", "").replace(" ", "").replace("\n", "").replace("\r", "")
+
+    if not clean:
+        return ValidationResult("target_integrity", False, "Empty sequence", sequence)
+
+    if not (min_len <= len(clean) <= max_len):
+        return ValidationResult(
+            "target_integrity", False,
+            f"Invalid target length ({len(clean)} aa, range [{min_len}, {max_len}])",
+            sequence
+        )
+
+    invalid_chars = set(clean) - VALID_AMINO_ACIDS
+    if invalid_chars:
+        return ValidationResult(
+            "target_integrity", False,
+            f"Invalid IUPAC canonical residues: {invalid_chars}",
+            sequence
+        )
+
+    return ValidationResult("target_integrity", True, f"Valid target sequence ({len(clean)} aa)", sequence)
+
+
 def validate_peptide_sequence(sequence: str) -> ValidationResult:
     """Validate a peptide sequence string.
 
@@ -167,6 +197,12 @@ def validate_step_output(step_name: str, output: Dict[str, Any]) -> List[Validat
             results.append(ValidationResult("docking", False, "No docking results"))
         for dock in docking:
             results.append(validate_binding_affinity(dock.get("binding_affinity_kcal_mol", 0)))
+            for coord in ["center_x", "center_y", "center_z", "size_x", "size_y", "size_z"]:
+                val = dock.get(coord)
+                if val is None or not isinstance(val, (int, float)):
+                    results.append(ValidationResult(coord, False, f"Missing or invalid docking parameter: {coord}", val))
+                else:
+                    results.append(ValidationResult(coord, True, f"Valid docking parameter {coord}: {val}", val))
 
     elif step_name == "admet_screening":
         admet = output.get("admet", [])

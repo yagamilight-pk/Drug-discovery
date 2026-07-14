@@ -8,24 +8,25 @@
 - **Priority**: Critical
 
 ## Description
-Initialize the MDR cholera drug discovery pipeline. Verify all systems are
-operational, test LLM connectivity, check tool availability, and prepare
-the workspace for a new pipeline run.
+Initialize the MDR pathogen-agnostic drug discovery pipeline. Verify all systems are operational, test LLM connectivity, check tool availability, and prepare the workspace. 
+
+> [!IMPORTANT]
+> Local structure prediction is disabled to prevent host RAM starvation, offloading it to the remote Boltz API. Local binary checks verify 'vina' and 'gromacs' anchors pinned strictly to 4 physical cores (e.g. `--cpu 4` and `-nt 4` / `-ntomp 4`).
 
 ## Input
 ```json
 {
-  "disease": "cholera",
-  "target": "tcpA",
+  "disease": "$DISEASE",
+  "target": "$TARGET",
   "num_peptides": 5
 }
 ```
 
 ## Steps
 1. Generate unique run ID (`run_YYYYMMDD_HHMMSS`)
-2. Initialize SQLite database (create tables if needed)
-3. Test LLM connectivity (try each model in fallback order)
-4. Check local tool availability (RDKit, BioPython, Vina, GROMACS)
+2. Initialize SQLite database and telemetry DuckDB (create tables and indices if needed)
+3. Test LLM connectivity (try each model in fallback order with context-compression failover)
+4. Check local tool availability (verify Vina and GROMACS binaries with strict 4 physical core limits)
 5. Check MCP endpoint reachability (PubMed, ChEMBL, Open Targets)
 6. Create output directory for this run
 7. Save initialization results to database
@@ -36,8 +37,14 @@ the workspace for a new pipeline run.
   "run_id": "run_20260713_160000",
   "systems_status": {
     "llm": "gemini-1.5-flash",
-    "storage": "sqlite",
-    "tools": {"rdkit": true, "biopython": true, "vina": false, "gromacs": false}
+    "storage": "sqlite+duckdb",
+    "tools": {
+      "rdkit": true,
+      "biopython": true,
+      "vina": true,
+      "gromacs": true,
+      "local_folding": "disabled (remote Boltz API offload)"
+    }
   },
   "ready": true
 }

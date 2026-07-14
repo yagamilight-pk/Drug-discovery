@@ -41,7 +41,7 @@
 ┌───────────────────────────────────────────────────────────────────┐
 │           LOCAL COMPUTATION LAYER (On-Machine)                     │
 ├───────────────────────────────────────────────────────────────────┤
-│ RDKit | BioPython | AlphaFold2 | AutoDock Vina | GROMACS | Galaxy  │
+│ RDKit | BioPython | Boltz API (Remote) | Vina (CPU) | GROMACS (CPU) │
 └───────────────────────────────────────────────────────────────────┘
 
 ┌───────────────────────────────────────────────────────────────────┐
@@ -88,8 +88,8 @@ ELIF claude_quota < 0.8:
     USE claude
 ELIF chatgpt_quota < 0.8:
     USE chatgpt
-ELIF local_gpu_available:
-    USE llama_2 (on-device)
+ELIF local_cpu_capable:
+    USE llama_2 (on-device CPU)
 ELSE:
     USE mistral (fallback CPU)
 ```
@@ -138,9 +138,9 @@ ARCHIVE: Firebase Storage (5GB free)
 - ✅ **Inductive Bio** (free tier?) — ADMET prediction
 - ✅ **RDKit** (open source, local) — Cheminformatics
 - ✅ **BioPython** (open source, local) — Bioinformatics
-- ✅ **AlphaFold2** (open source, local) — Structure prediction
-- ✅ **AutoDock Vina** (free, open source) — Molecular docking
-- ✅ **GROMACS** (free, open source) — Molecular dynamics
+- ✅ **Boltz API** (free cloud API) — Remote-only structure prediction
+- ✅ **AutoDock Vina** (free, open source) — Molecular docking (4-Core CPU)
+- ✅ **GROMACS** (free, open source) — Energy minimization (1,000 steps CPU)
 - ✅ **Galaxy** (free, open source) — Workflow platform
 
 #### **Productivity & Collaboration**
@@ -481,17 +481,17 @@ RANK: By predicted mechanism relevance
 ```markdown
 # Task 04: Structure Prediction
 **Priority**: CRITICAL  
-**Estimated Duration**: 5-15 minutes  
+**Estimated Duration**: 2-5 minutes  
 **Dependencies**: Task 03 complete  
-**Owner**: Boltz + AlphaFold2 local  
+**Owner**: Boltz API (Remote-Only)  
 
 ## Objective
-Predict 3D structures of generated peptides and target proteins.
+Predict 3D structures of generated peptides and target proteins using remote Cloud APIs.
 
 ## Checklist
-- [ ] Prepare peptide sequences for AlphaFold2
-- [ ] Run local AlphaFold2 (or call Boltz API)
-- [ ] Predict target protein structures
+- [ ] Prepare peptide sequences for Boltz API submission
+- [ ] Submit sequences to remote Boltz API
+- [ ] Fetch predicted target protein structures
 - [ ] Generate pLDDT confidence scores
 - [ ] Save PDB files to Firebase Storage
 - [ ] Extract binding surface information
@@ -502,25 +502,21 @@ ON TRIGGER: task_03_complete
 INPUT: peptide_sequences (from Task 03)
 
 FOR EACH peptide:
-    TRY:
-        CALL: Boltz_API.predict_structure(peptide)
-        STORE: pdb_file, plddt_score
-    CATCH: Boltz_unavailable:
-        RUN: AlphaFold2_local(peptide)
-        STORE: results
+    CALL: Boltz_API.predict_structure(peptide)
+    STORE: pdb_file, plddt_score
 
-PARALLEL: Predict target protein (tcpA)
-    RUN: AlphaFold2_local(target_sequence)
+PARALLEL: Fetch target protein (tcpA) from remote database/API
+    CALL: Boltz_API.predict_structure(target_sequence)
 
 UPLOAD: All PDB files to Firebase Storage
 EXTRACT: Binding surface residues (using Claude)
 ```
 
 ## Success Criteria
-✅ Structures predicted for all peptides  
+✅ Structures predicted for all peptides via remote API  
 ✅ pLDDT scores > 0.7 for high confidence  
 ✅ PDB files in valid format  
-✅ Target protein structure generated  
+✅ Target protein structure fetched  
 ✅ Binding surfaces identified  
 
 ## Outputs
@@ -547,15 +543,14 @@ EXTRACT: Binding surface residues (using Claude)
 ```
 
 ## Checkpoints
-**Checkpoint 04.1**: Peptide structures predicted  
+**Checkpoint 04.1**: Peptide structures predicted via Cloud API  
 **Checkpoint 04.2**: Target structure generated  
 **Checkpoint 04.3**: pLDDT quality verified  
 
 ---
 
 ## Monitoring
-- Track AlphaFold2 computation time
-- Monitor GPU memory usage (if available)
+- Track remote Boltz API response latency
 - Alert if low confidence structures
 - Log PDB file storage location
 ```
@@ -569,15 +564,15 @@ EXTRACT: Binding surface residues (using Claude)
 **Priority**: HIGH  
 **Estimated Duration**: 10-20 minutes  
 **Dependencies**: Task 04 complete  
-**Owner**: AutoDock Vina local  
+**Owner**: AutoDock Vina local (4-Core CPU)  
 
 ## Objective
-Perform molecular docking to predict peptide-protein binding affinity.
+Perform molecular docking to predict peptide-protein binding affinity, constrained to 4 physical cores.
 
 ## Checklist
 - [ ] Prepare PDB structures for AutoDock
 - [ ] Generate docking grids
-- [ ] Run AutoDock Vina for each peptide-target pair
+- [ ] Run AutoDock Vina for each peptide-target pair (4 cores limit)
 - [ ] Calculate binding affinities (kcal/mol)
 - [ ] Extract poses
 - [ ] Filter by affinity threshold (< -7.0)
@@ -594,7 +589,8 @@ FOR EACH peptide:
         ligand_pdb=peptide,
         receptor_pdb=target,
         exhaustiveness=8,
-        num_modes=9
+        num_modes=9,
+        cpu=4  # Explicit constraint to 4 physical cores to prevent host operating system lockups
     )
     EXTRACT: Best binding affinity
     PARSE: RMSD confidence
@@ -646,7 +642,7 @@ SAVE: Results to Firestore + local
 
 ## Monitoring
 - Track AutoDock computation time per peptide
-- Monitor CPU/GPU resource usage
+- Monitor CPU utilization (affinity pinned to 4 physical cores)
 - Alert if docking fails for any peptide
 - Log binding affinity distribution
 ```
@@ -1445,16 +1441,16 @@ Pipeline Component      | Free Tier      | Notes
 Task 01 (Init)         | < 2 min        | Parallel testing
 Task 02 (Genome)       | < 3 min        | API queries
 Task 03 (Peptides)     | < 2 min        | EDEN or Gemini
-Task 04 (Structures)   | 5-15 min       | AF2 on CPU/GPU
-Task 05 (Docking)      | 10-20 min      | AutoDock parallelized
+Task 04 (Structures)   | 2-5 min        | Boltz API (Remote-Only)
+Task 05 (Docking)      | 5-10 min       | AutoDock Vina (Local 4-Core CPU)
 Task 06 (ADMET)        | < 5 min        | API calls
-Task 07 (MD)           | 20-60 min      | GROMACS (can run async)
+Task 07 (MD)           | < 5 min        | GROMACS Energy Minimization
 Task 08 (Paper)        | 10-15 min      | LLM + formatting
 
-Total Time:            | 60-120 min     | ~2 hours per full run
-Parallel Execution:    | 40-80 min      | If Tasks 4-7 concurrent
+Total Time:            | 25-45 min      | ~30-40 min per full run
+Parallel Execution:    | 20-30 min      | If Tasks 4-7 concurrent
 
-Target: < 2 hours start-to-paper ✅
+Target: < 45 minutes start-to-paper ✅
 ```
 
 ---

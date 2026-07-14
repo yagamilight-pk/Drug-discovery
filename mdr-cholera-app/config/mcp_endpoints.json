@@ -55,7 +55,6 @@
     "rdkit": {"check_command": "python -c \"from rdkit import Chem\"", "required": false},
     "biopython": {"check_command": "python -c \"from Bio import SeqIO\"", "required": false},
     "autodock_vina": {"check_command": "vina --version", "required": false},
-    "gromacs": {"check_command": "gmx --version", "required": false},
-    "alphafold2": {"check_command": "python -c \"import alphafold\"", "required": false}
+    "gromacs": {"check_command": "gmx --version", "required": false}
   }
 }

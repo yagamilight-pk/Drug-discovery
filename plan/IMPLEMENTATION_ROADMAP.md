@@ -23,6 +23,7 @@
 
 ```bash
 # 1. Set up Antigravity workspace
+[ ] Create .wslconfig (memory=8GB, processors=4) in Windows USERPROFILE to prevent memory lockouts
 [ ] Create new Antigravity project: "mdr-cholera-app"
 [ ] Clone repo structure from outputs/
 [ ] Install dependencies: pip install -r requirements.txt
@@ -108,7 +109,7 @@
 **Task 04: Structure Prediction** (Auto-triggered after 03)
 ```bash
 [ ] Create tasks/04_structure_prediction.md
-[ ] Configure Boltz API (or AlphaFold2 local)
+[ ] Configure Boltz API (Remote-Only)
 [ ] Predict peptide structures
 [ ] Predict target protein structure
 [ ] Set next task: 05_molecular_docking
@@ -136,7 +137,7 @@
 ```bash
 [ ] Create tasks/07_md_simulation.md
 [ ] Configure GROMACS (local)
-[ ] Run 100ns MD simulation (background)
+[ ] Run Steepest Descent Energy Minimization (1,000 steps, local CPU)
 [ ] Can run async, doesn't block Task 08
 [ ] Set next task: 99_monitoring (continuous)
 ```

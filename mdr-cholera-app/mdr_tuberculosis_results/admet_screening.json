@@ -1,0 +1,73 @@
+{
+  "admet": [
+    {
+      "peptide_id": "AMP_001",
+      "sequence": "KWKLFKKIGAVLKVL",
+      "absorption": "Good",
+      "distribution": "Moderate",
+      "metabolism": "Rapid proteolysis (GI tract)",
+      "excretion": "Biliary / Renal",
+      "toxicity": "Low",
+      "oral_bioavailability": 0.75,
+      "overall_score": 0.65,
+      "gut_delivery_feasible": false,
+      "recommendation": "Optimize protease stability via D-amino acid substitution",
+      "source": "mock_admet"
+    },
+    {
+      "peptide_id": "AMP_002",
+      "sequence": "RLFDKIRQVIRKFL",
+      "absorption": "Good",
+      "distribution": "Moderate",
+      "metabolism": "Rapid proteolysis (GI tract)",
+      "excretion": "Biliary / Renal",
+      "toxicity": "Low",
+      "oral_bioavailability": 0.83,
+      "overall_score": 0.7,
+      "gut_delivery_feasible": false,
+      "recommendation": "Optimize protease stability via D-amino acid substitution",
+      "source": "mock_admet"
+    },
+    {
+      "peptide_id": "AMP_003",
+      "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+      "absorption": "Moderate",
+      "distribution": "Limited (high MW)",
+      "metabolism": "Rapid proteolysis (GI tract)",
+      "excretion": "Biliary / Renal",
+      "toxicity": "Low",
+      "oral_bioavailability": 0.35,
+      "overall_score": 0.75,
+      "gut_delivery_feasible": true,
+      "recommendation": "Optimize protease stability via D-amino acid substitution",
+      "source": "mock_admet"
+    }
+  ],
+  "top_candidates_count": 1,
+  "lens_patentability": [
+    {
+      "peptide_id": "AMP_001",
+      "sequence": "KWKLFKKIGAVLKVL",
+      "patent_id": "None",
+      "patent_title": "No prior art conflicts identified",
+      "similarity_score": 0.0,
+      "identity_pct": 0.0
+    },
+    {
+      "peptide_id": "AMP_002",
+      "sequence": "RLFDKIRQVIRKFL",
+      "patent_id": "US-1003283-A1",
+      "patent_title": "Cationic antimicrobial peptides for treating gram-negative bacterial infections",
+      "similarity_score": 0.88,
+      "identity_pct": 88.0
+    },
+    {
+      "peptide_id": "AMP_003",
+      "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+      "patent_id": "None",
+      "patent_title": "No prior art conflicts identified",
+      "similarity_score": 0.0,
+      "identity_pct": 0.0
+    }
+  ]
+}

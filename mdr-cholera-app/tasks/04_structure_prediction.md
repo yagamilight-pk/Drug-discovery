@@ -8,15 +8,12 @@
 - **Priority**: High
 
 ## Description
-Predict 3D structures for all peptide candidates using AlphaFold2 (local)
-or Boltz API (cloud). Assess structural confidence (pLDDT) and identify
-secondary structure motifs (alpha-helix, beta-hairpin).
+Predict 3D structures for all peptide candidates using remote Boltz API (cloud). Local inference is disabled to prevent CPU starvation. Assess structural confidence (pLDDT) and identify secondary structure motifs (alpha-helix, beta-hairpin).
 
 ## Steps
 1. For each peptide candidate:
-   a. Attempt AlphaFold2 local prediction (if installed)
-   b. If unavailable: try Boltz API (if key available)
-   c. Fallback: generate mock structure with estimated pLDDT
+   a. Query remote Boltz API
+   b. If API fails: generate mock structure with estimated pLDDT
 2. Calculate pLDDT confidence scores
 3. Identify dominant secondary structure motif
 4. Assess surface charge distribution
@@ -28,7 +25,7 @@ secondary structure motifs (alpha-helix, beta-hairpin).
   "structures": [
     {
       "peptide_id": "AMP_001",
-      "pdb_id": "AF_CHOLERA_000",
+      "pdb_id": "AF_$ACCESSION_000",
       "plddt_confidence": 0.87,
       "structure_motif": "alpha-helix",
       "surface_charge": "positive"
@@ -42,6 +39,5 @@ secondary structure motifs (alpha-helix, beta-hairpin).
 - **Save**: Structure list, PDB file paths, confidence scores
 
 ## Error Recovery
-- If AlphaFold2 not installed: Try Boltz API
-- If Boltz API fails: Use mock structures with estimated confidence
+- If Boltz API fails or is unreachable: Use mock structures with estimated confidence
 - If prediction takes >20 min per peptide: Timeout and use mock

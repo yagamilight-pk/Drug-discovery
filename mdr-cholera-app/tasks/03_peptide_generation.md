@@ -8,14 +8,12 @@
 - **Priority**: High
 
 ## Description
-Generate antimicrobial peptide (AMP) candidates targeting the selected
-virulence factor. Primary source is the EDEN API (Basecamp Research);
-falls back to curated AMP databases and LLM-assisted design.
+Generate antimicrobial peptide (AMP) candidates targeting the selected virulence factor. Primary source is the EDEN API (Basecamp Research); falls back to curated AMP databases and LLM-assisted design.
 
 ## Input
 ```json
 {
-  "target": "tcpA",
+  "target": "$TARGET",
   "num_peptides": 5,
   "mechanism": "outer_membrane_permeabilization"
 }
@@ -32,11 +30,11 @@ falls back to curated AMP databases and LLM-assisted design.
 ## Output
 ```json
 {
-  "target": "tcpA",
+  "target": "$TARGET",
   "source": "curated_AMP_database",
   "candidates": [
-    {"id": "AMP_001", "sequence": "KWKLFKKIGAVLKVL", "name": "Cholera-AMP-1"},
-    {"id": "AMP_002", "sequence": "RLFDKIRQVIRKFL", "name": "Cholera-AMP-2"}
+    {"id": "AMP_001", "sequence": "KWKLFKKIGAVLKVL", "name": "$DISEASE-AMP-1"},
+    {"id": "AMP_002", "sequence": "RLFDKIRQVIRKFL", "name": "$DISEASE-AMP-2"}
   ],
   "mechanism": "Outer membrane permeabilization + efflux inhibition"
 }

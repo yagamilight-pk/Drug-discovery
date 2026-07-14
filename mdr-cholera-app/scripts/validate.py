@@ -3,7 +3,7 @@
 Validate — Run validation checks on pipeline results.
 
 Usage:
-    python scripts/validate.py --results ./mdr_cholera_results/mdr_cholera_results.json
+    python scripts/validate.py --results ./mdr_tuberculosis_results/results.json
 """
 
 import argparse

@@ -22,10 +22,17 @@
     },
     "docking": {
       "type": "object",
+      "required": ["binding_affinity_kcal_mol", "rmsd_angstrom", "passes_threshold", "center_x", "center_y", "center_z", "size_x", "size_y", "size_z"],
       "properties": {
         "binding_affinity_kcal_mol": {"type": "number", "minimum": -15, "maximum": 0},
         "rmsd_angstrom": {"type": "number", "minimum": 0},
-        "passes_threshold": {"type": "boolean"}
+        "passes_threshold": {"type": "boolean"},
+        "center_x": {"type": "number"},
+        "center_y": {"type": "number"},
+        "center_z": {"type": "number"},
+        "size_x": {"type": "number", "minimum": 0},
+        "size_y": {"type": "number", "minimum": 0},
+        "size_z": {"type": "number", "minimum": 0}
       }
     },
     "admet": {

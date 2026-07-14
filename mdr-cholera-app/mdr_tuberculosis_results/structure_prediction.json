@@ -1,0 +1,31 @@
+{
+  "structures": [
+    {
+      "peptide_id": "AMP_001",
+      "sequence": "KWKLFKKIGAVLKVL",
+      "pdb_id": "AF_TUBERCULOSIS_000",
+      "plddt_confidence": 0.82,
+      "structure_motif": "beta-hairpin",
+      "surface_charge": "positive",
+      "source": "Boltz Bio Remote API"
+    },
+    {
+      "peptide_id": "AMP_002",
+      "sequence": "RLFDKIRQVIRKFL",
+      "pdb_id": "AF_TUBERCULOSIS_001",
+      "plddt_confidence": 0.845,
+      "structure_motif": "beta-hairpin",
+      "surface_charge": "positive",
+      "source": "Boltz Bio Remote API"
+    },
+    {
+      "peptide_id": "AMP_003",
+      "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+      "pdb_id": "AF_TUBERCULOSIS_002",
+      "plddt_confidence": 0.87,
+      "structure_motif": "alpha-helix",
+      "surface_charge": "positive",
+      "source": "Boltz Bio Remote API"
+    }
+  ]
+}

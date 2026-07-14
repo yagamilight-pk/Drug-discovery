@@ -1,0 +1,89 @@
+{
+  "mcpServers": {
+    "pubmed-lit-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-pubmed"
+      ]
+    },
+    "chembl-bioactivity-server": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.chembl_mcp_server"
+      ]
+    },
+    "inductive-bio-admet": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.inductive_mcp_server"
+      ],
+      "env": {
+        "INDUCTIVE_BIO_API_KEY": "${INDUCTIVE_BIO_API_KEY}"
+      }
+    },
+    "card-resistome-lookup": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.card_mcp_server"
+      ],
+      "env": {
+        "CARD_DB_PATH": "${CARD_DB_PATH}"
+      }
+    },
+    "string-db-interactome": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.string_mcp_server"
+      ],
+      "env": {
+        "STRING_DB_API_KEY": "${STRING_DB_API_KEY}"
+      }
+    },
+    "lens-patent-screener": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.lens_mcp_server"
+      ],
+      "env": {
+        "LENS_API_KEY": "${LENS_API_KEY}"
+      }
+    },
+    "ncbi-vfdb-virulence": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.vfdb_mcp_server"
+      ]
+    },
+    "meta-esm2-inference": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.esm2_mcp_server"
+      ],
+      "env": {
+        "HF_API_KEY": "${HF_API_KEY}"
+      }
+    },
+    "swiss-adme-screener": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.swissadme_mcp_server"
+      ]
+    },
+    "protox3-toxicology-eval": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.protox3_mcp_server"
+      ]
+    }
+  }
+}

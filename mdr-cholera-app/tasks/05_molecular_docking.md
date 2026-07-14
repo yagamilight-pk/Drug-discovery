@@ -8,15 +8,13 @@
 - **Priority**: High
 
 ## Description
-Calculate binding affinities between peptide candidates and the target
-protein using AutoDock Vina. Rank candidates by predicted binding energy.
-Threshold: < -7.0 kcal/mol for further development.
+Calculate binding affinities between peptide candidates and the target protein using AutoDock Vina. Rank candidates by predicted binding energy. Threshold: < -7.0 kcal/mol for further development.
 
 ## Steps
-1. Prepare target protein structure (from PDB or AlphaFold2)
+1. Prepare target protein structure (from PDB or Boltz API)
 2. Prepare peptide structures (from Task 04)
 3. For each peptide-target pair:
-   a. Run AutoDock Vina docking (if installed)
+   a. Run AutoDock Vina docking (if installed) using --cpu 4 core constraint
    b. Fallback: estimate affinity from sequence properties
 4. Calculate binding affinity (kcal/mol) and RMSD
 5. Sort candidates by affinity (most negative = strongest)
@@ -28,10 +26,13 @@ Threshold: < -7.0 kcal/mol for further development.
   "docking": [
     {
       "peptide_id": "AMP_001",
-      "target": "tcpA",
+      "target": "$TARGET",
       "binding_affinity_kcal_mol": -8.75,
       "rmsd_angstrom": 1.1,
-      "passes_threshold": true
+      "passes_threshold": true,
+      "center_x": "$GRID_METADATA",
+      "center_y": "$GRID_METADATA",
+      "center_z": "$GRID_METADATA"
     }
   ]
 }

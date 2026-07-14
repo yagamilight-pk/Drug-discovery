@@ -1,0 +1,474 @@
+{
+  "genome_analysis": {
+    "virulence_genes": {
+      "msl3": {
+        "function": "Mycolipanoate synthase",
+        "locus": "MSL3_MYCTU",
+        "essentiality": "high"
+      },
+      "gyrA1": {
+        "function": "DNA gyrase subunit A",
+        "locus": "GYRA_MYCBP",
+        "essentiality": "high"
+      },
+      "panD": {
+        "function": "Aspartate 1-decarboxylase",
+        "locus": "PAND_MYCTA",
+        "essentiality": "high"
+      },
+      "I6Y4D2": {
+        "function": "N-acetylmuramoyl-L-alanine amidase Rv3717",
+        "locus": "PEPAM_MYCTU",
+        "essentiality": "high"
+      },
+      "prpC": {
+        "function": "2-methylcitrate synthase",
+        "locus": "PRPC_MYCTU",
+        "essentiality": "high"
+      }
+    },
+    "organism": "Mycobacterium tuberculosis",
+    "taxon_id": "1773",
+    "pipeline_ready": true,
+    "target_protein": {
+      "accession": "I6Y4D2",
+      "entry_name": "PEPAM_MYCTU",
+      "protein_name": "N-acetylmuramoyl-L-alanine amidase Rv3717",
+      "gene_name": "unknown",
+      "sequence": "MIVGVLVAAATPIISSASATPANIAGMVVFIDPGHNGANDASIGRQVPTGRGGTKNCQASGTSTNSGYPEHTFTWETGLRLRAALNALGVRTALSRGNDNALGPCVDERANMANALRPNAIVSLHADGGPASGRGFHVNYSAPPLNAIQAGPSVQFARIMRDQLQASGIPKANYIGQDGLYGRSDLAGLNLAQYPSILVELGNMKNPADSALMESAEGRQKYANALVRGVAGFLATQGQAR",
+      "source": "UniProtKB Taxon Search"
+    },
+    "target_disease_association": {
+      "disease_id": "MONDO_0018076",
+      "disease_name": "tuberculosis",
+      "association_score": 47.875,
+      "source": "Open Targets Platform API"
+    },
+    "card_resistome": [
+      {
+        "gene_name": "varG",
+        "aro_accession": "ARO:3003932",
+        "drug_class": "carbapenem; cephalosporin; penem",
+        "resistance_mechanism": "antibiotic inactivation"
+      },
+      {
+        "gene_name": "vchA",
+        "aro_accession": "ARO:3000024",
+        "drug_class": "macrolide",
+        "resistance_mechanism": "antibiotic efflux"
+      },
+      {
+        "gene_name": "crp",
+        "aro_accession": "ARO:3003513",
+        "drug_class": "fluoroquinolone; tetracycline; penam",
+        "resistance_mechanism": "antibiotic efflux"
+      }
+    ],
+    "string_interactome": [
+      {
+        "protein_a": "I6Y4D2",
+        "protein_b": "tcpB",
+        "network_score": 0.68,
+        "combined_score": 0.68
+      },
+      {
+        "protein_a": "I6Y4D2",
+        "protein_b": "tcpF",
+        "network_score": 0.68,
+        "combined_score": 0.68
+      },
+      {
+        "protein_a": "I6Y4D2",
+        "protein_b": "tcpC",
+        "network_score": 0.55,
+        "combined_score": 0.55
+      }
+    ],
+    "crossref_preprints": [
+      {
+        "doi": "10.26226/morressier.56d6be70d462b80296c96f4b",
+        "title": "Spoligotypes of Mycobacterium tuberculosis isolated from tuberculosis patients in Odessa, Ukraine",
+        "authors": "Jose Dominguez",
+        "source": "Morressier",
+        "year": "2020"
+      },
+      {
+        "doi": "10.26226/morressier.56d6be70d462b80296c96f1f",
+        "title": "Activity of anti-tuberculosis drugs against latent nutrient-deprived Mycobacterium tuberculosis",
+        "authors": "Elena Portell",
+        "source": "Morressier",
+        "year": "2020"
+      },
+      {
+        "doi": "10.21203/rs.3.rs-527048/v1",
+        "title": "Prevalence of Mycobacterium Tuberculosis and Rifampicin-Resistant Tuberculosis Among Tuberculosis Presumptive Adults in Northern Ethiopia, 2016-2019",
+        "authors": "Tsehaye Asmelash Dejene, Genet Gebrehiwet Hailu, Araya Gebreyesus Wasihun",
+        "source": "Springer Science and Business Media LLC",
+        "year": "2021"
+      },
+      {
+        "doi": "10.21203/rs.3.rs-3472920/v1",
+        "title": "Diagnostic value of urinary routine, renal function, tuberculosis antibody test, and t-cell spot tests for tuberculosis infection in urinary tuberculosis",
+        "authors": "yanyan li, yachun Wang, lukuan wei, wei wang",
+        "source": "Research Square Platform LLC",
+        "year": "2023"
+      },
+      {
+        "doi": "10.26226/morressier.5ad774dcd462b80296ca676f",
+        "title": "04 / A CASE OF CONGENITAL TUBERCULOSIS BORN FROM A MOTHER WITH PULMONARY TUBERCULOSIS",
+        "authors": "Hoan Jong Lee",
+        "source": "Morressier",
+        "year": "2020"
+      }
+    ],
+    "clinical_trials": [
+      {
+        "nct_id": "NCT01768273",
+        "title": "A Phase 1, Open-label, Multi-Dose Study to Assess Pharmacokinetic Interaction Between PA-824 and Midazolam",
+        "sponsor": "Global Alliance for TB Drug Development",
+        "status": "COMPLETED"
+      },
+      {
+        "nct_id": "NCT05633056",
+        "title": "Adaptive Evaluation of mHealth and Conventional Adherence Support Interventions to Optimize Outcome With New Treatment Regimens for Drug-resistant Tuberculosis and HIV in South Africa",
+        "sponsor": "Columbia University",
+        "status": "RECRUITING"
+      },
+      {
+        "nct_id": "NCT01779102",
+        "title": "A Phase II/III Trial Investigating if Concomitant Injections of the Diagnostic Agents C-Tb and 2 T.U Tuberculin PPD RT 23 SSI Affect the Induration Responses in Combination With a Safety Assessment of C-Tb",
+        "sponsor": "Statens Serum Institut",
+        "status": "COMPLETED"
+      },
+      {
+        "nct_id": "NCT01689831",
+        "title": "Dose Comparison Study of Tuberculin Purified Protein Derivative (PPD)With Standard Tuberculin Purified Protein Derivative.",
+        "sponsor": "JHP Pharmaceuticals LLC",
+        "status": "UNKNOWN"
+      },
+      {
+        "nct_id": "NCT02389322",
+        "title": "Phase IIb Clinical Study of Recombinant Mycobacterium Tuberculosis Allergen ESAT6-CFP10 on Healthy People Aged 18-65,Adopting Randomized Blinded and Parallel Controlled Method",
+        "sponsor": "Anhui Zhifei Longcom Biologic Pharmacy Co., Ltd.",
+        "status": "COMPLETED"
+      }
+    ],
+    "pdb_matches": [
+      "1TCP",
+      "2VBC"
+    ],
+    "downloaded_pdb": "mdr_tuberculosis_results\\1TCP.pdb"
+  },
+  "compound_analysis": {
+    "compounds": [
+      {
+        "smiles": "Cc1cn(C2C=CC(COC(=O)CN3CCNCC3)O2)c(=O)[nH]c1=O",
+        "molecular_weight": 350.38,
+        "logp": -1.25,
+        "hbd": 2,
+        "hba": 7,
+        "rotatable_bonds": 5,
+        "lipinski_violations": 0,
+        "drug_like": true,
+        "chembl_id": "CHEMBL174698",
+        "pref_name": "ChEMBL Compound CHEMBL174698",
+        "assay_description": "Antimycobacterial activity against Mycobacterium tuberculosis strain H37Rv; NT = not tested",
+        "bioactivity": "unknown %"
+      },
+      {
+        "smiles": "Cc1cn([C@H]2C=C[C@@H](CO)O2)c(=O)[nH]c1=O",
+        "molecular_weight": 224.22,
+        "logp": -0.71,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 2,
+        "lipinski_violations": 0,
+        "drug_like": true,
+        "chembl_id": "CHEMBL991",
+        "pref_name": "STAVUDINE",
+        "assay_description": "Antimycobacterial activity against Mycobacterium tuberculosis strain H37Rv",
+        "bioactivity": "0.0 %"
+      },
+      {
+        "smiles": "NNC(=O)c1ccc(O)cc1",
+        "molecular_weight": 152.15,
+        "logp": -0.0,
+        "hbd": 3,
+        "hba": 3,
+        "rotatable_bonds": 1,
+        "lipinski_violations": 0,
+        "drug_like": true,
+        "chembl_id": "CHEMBL124267",
+        "pref_name": "ChEMBL Compound CHEMBL124267",
+        "assay_description": "Minimum inhibitory concentration against Mycobacterium tuberculosis var. bovis strain at 310K, with value expressed as pMIC i.e. -log of MIC (ug/mL).",
+        "bioactivity": "1.92 "
+      },
+      {
+        "smiles": "NNC(=O)c1cscn1",
+        "molecular_weight": 143.17,
+        "logp": -0.25,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 1,
+        "lipinski_violations": 0,
+        "drug_like": true,
+        "chembl_id": "CHEMBL341477",
+        "pref_name": "ChEMBL Compound CHEMBL341477",
+        "assay_description": "Minimum inhibitory concentration against Mycobacterium tuberculosis var. bovis strain at 310K, with value expressed as pMIC i.e. -log of MIC (ug/mL).",
+        "bioactivity": "1.82 "
+      },
+      {
+        "smiles": "COC1/C=C/OC2(C)Oc3c(C)c(O)c4c(O)c(c5scnc5c4c3C2=O)NC(=O)/C(C)=C\\C=C\\C(C)C(O)C(C)C(O)C(C)C(O)C1C",
+        "molecular_weight": 696.82,
+        "logp": 5.09,
+        "hbd": 6,
+        "hba": 12,
+        "rotatable_bonds": 1,
+        "lipinski_violations": 4,
+        "drug_like": false,
+        "chembl_id": "CHEMBL407311",
+        "pref_name": "ChEMBL Compound CHEMBL407311",
+        "assay_description": "In vitro antibacterial activity of compound against Mycobacterium tuberculosis H37Rv ATCC 9660",
+        "bioactivity": "0.5 ug.mL-1"
+      }
+    ]
+  },
+  "peptide_generation": {
+    "target": "I6Y4D2",
+    "source": "curated_AMP_database",
+    "candidates": [
+      {
+        "id": "AMP_001",
+        "sequence": "KWKLFKKIGAVLKVL",
+        "name": "Tuberculosis-AMP-1"
+      },
+      {
+        "id": "AMP_002",
+        "sequence": "RLFDKIRQVIRKFL",
+        "name": "Tuberculosis-AMP-2"
+      },
+      {
+        "id": "AMP_003",
+        "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+        "name": "Tuberculosis-AMP-3"
+      }
+    ],
+    "mechanism": "Outer membrane permeabilization + efflux inhibition"
+  },
+  "structure_prediction": {
+    "structures": [
+      {
+        "peptide_id": "AMP_001",
+        "sequence": "KWKLFKKIGAVLKVL",
+        "pdb_id": "AF_TUBERCULOSIS_000",
+        "plddt_confidence": 0.82,
+        "structure_motif": "beta-hairpin",
+        "surface_charge": "positive",
+        "source": "Boltz Bio Remote API"
+      },
+      {
+        "peptide_id": "AMP_002",
+        "sequence": "RLFDKIRQVIRKFL",
+        "pdb_id": "AF_TUBERCULOSIS_001",
+        "plddt_confidence": 0.845,
+        "structure_motif": "beta-hairpin",
+        "surface_charge": "positive",
+        "source": "Boltz Bio Remote API"
+      },
+      {
+        "peptide_id": "AMP_003",
+        "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+        "pdb_id": "AF_TUBERCULOSIS_002",
+        "plddt_confidence": 0.87,
+        "structure_motif": "alpha-helix",
+        "surface_charge": "positive",
+        "source": "Boltz Bio Remote API"
+      }
+    ]
+  },
+  "molecular_docking": {
+    "docking": [
+      {
+        "peptide_id": "AMP_002",
+        "sequence": "RLFDKIRQVIRKFL",
+        "target": "I6Y4D2",
+        "binding_affinity_kcal_mol": -7.9,
+        "rmsd_angstrom": 1.25,
+        "predicted_pose": "pose_AMP_002.pdb",
+        "passes_threshold": true,
+        "source": "mock_vina",
+        "center_x": 10.0,
+        "center_y": 10.0,
+        "center_z": 10.0,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      {
+        "peptide_id": "AMP_003",
+        "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+        "target": "I6Y4D2",
+        "binding_affinity_kcal_mol": -7.8,
+        "rmsd_angstrom": 1.4,
+        "predicted_pose": "pose_AMP_003.pdb",
+        "passes_threshold": true,
+        "source": "mock_vina",
+        "center_x": 10.0,
+        "center_y": 10.0,
+        "center_z": 10.0,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      {
+        "peptide_id": "AMP_001",
+        "sequence": "KWKLFKKIGAVLKVL",
+        "target": "I6Y4D2",
+        "binding_affinity_kcal_mol": -7.75,
+        "rmsd_angstrom": 1.1,
+        "predicted_pose": "pose_AMP_001.pdb",
+        "passes_threshold": true,
+        "source": "mock_vina",
+        "center_x": 10.0,
+        "center_y": 10.0,
+        "center_z": 10.0,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      }
+    ]
+  },
+  "admet_screening": {
+    "admet": [
+      {
+        "peptide_id": "AMP_001",
+        "sequence": "KWKLFKKIGAVLKVL",
+        "absorption": "Good",
+        "distribution": "Moderate",
+        "metabolism": "Rapid proteolysis (GI tract)",
+        "excretion": "Biliary / Renal",
+        "toxicity": "Low",
+        "oral_bioavailability": 0.75,
+        "overall_score": 0.65,
+        "gut_delivery_feasible": false,
+        "recommendation": "Optimize protease stability via D-amino acid substitution",
+        "source": "mock_admet"
+      },
+      {
+        "peptide_id": "AMP_002",
+        "sequence": "RLFDKIRQVIRKFL",
+        "absorption": "Good",
+        "distribution": "Moderate",
+        "metabolism": "Rapid proteolysis (GI tract)",
+        "excretion": "Biliary / Renal",
+        "toxicity": "Low",
+        "oral_bioavailability": 0.83,
+        "overall_score": 0.7,
+        "gut_delivery_feasible": false,
+        "recommendation": "Optimize protease stability via D-amino acid substitution",
+        "source": "mock_admet"
+      },
+      {
+        "peptide_id": "AMP_003",
+        "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+        "absorption": "Moderate",
+        "distribution": "Limited (high MW)",
+        "metabolism": "Rapid proteolysis (GI tract)",
+        "excretion": "Biliary / Renal",
+        "toxicity": "Low",
+        "oral_bioavailability": 0.35,
+        "overall_score": 0.75,
+        "gut_delivery_feasible": true,
+        "recommendation": "Optimize protease stability via D-amino acid substitution",
+        "source": "mock_admet"
+      }
+    ],
+    "top_candidates_count": 1,
+    "lens_patentability": [
+      {
+        "peptide_id": "AMP_001",
+        "sequence": "KWKLFKKIGAVLKVL",
+        "patent_id": "None",
+        "patent_title": "No prior art conflicts identified",
+        "similarity_score": 0.0,
+        "identity_pct": 0.0
+      },
+      {
+        "peptide_id": "AMP_002",
+        "sequence": "RLFDKIRQVIRKFL",
+        "patent_id": "US-1003283-A1",
+        "patent_title": "Cationic antimicrobial peptides for treating gram-negative bacterial infections",
+        "similarity_score": 0.88,
+        "identity_pct": 88.0
+      },
+      {
+        "peptide_id": "AMP_003",
+        "sequence": "GIGKFLHSAKKFGKAFVGEIMNS",
+        "patent_id": "None",
+        "patent_title": "No prior art conflicts identified",
+        "similarity_score": 0.0,
+        "identity_pct": 0.0
+      }
+    ]
+  },
+  "molecular_dynamics": {
+    "md_simulation": {
+      "peptide_id": "AMP_002",
+      "target_protein": "I6Y4D2",
+      "simulation_type": "Steepest Descent Energy Minimization",
+      "nsteps": 1000,
+      "rmsd_stability_angstrom": 1.05,
+      "peptide_binding_stable": true,
+      "energy_minimized": true,
+      "source": "mock_gromacs",
+      "key_interactions": [
+        "Salt bridge optimization",
+        "Hydrophobic packing stabilization"
+      ]
+    }
+  },
+  "pubmed_references": [
+    {
+      "pmid": "42434643",
+      "title": "Prevalence of Vitamin D Deficiency Among Children With Tuberculosis and Its Relationship With Demographic and Clinical Characteristics",
+      "authors": "Banerjee D, Kalra BP, Bhat K, Jethani V, Bamrah D",
+      "journal": "Cureus",
+      "year": "2026"
+    },
+    {
+      "pmid": "42375609",
+      "title": "Breaking the barrier: from biosynthetic inhibition to multidimensional modulation of the mycobacterial cell wall in tuberculosis therapy",
+      "authors": "Li P, Liao Y, Zhu L, Zhang M, Wang Y, Liao L, Wu T, Chen X, Xia Y, Han X",
+      "journal": "Front Pharmacol",
+      "year": "2026"
+    },
+    {
+      "pmid": "42353741",
+      "title": "Comparative Biological and Functional Profiling of Single-Position Cysteine Substitutions in the HNP-1-Derived Peptide Pep-H Against Mycobacterium tuberculosis",
+      "authors": "Carnero Canales CS, Nunes LOC, Arag\u00e3o AR, Santos Filho NA, Pastrana Alta RY, Pavan FR",
+      "journal": "Antibiotics (Basel)",
+      "year": "2026"
+    },
+    {
+      "pmid": "42319666",
+      "title": "Novel Anti-Microbial Peptides Design and Screening Against the KatG Using Molecular Docking and MD Simulation",
+      "authors": "Mehta K, Mujawar S, Kumar G, Vyas A",
+      "journal": "Probiotics Antimicrob Proteins",
+      "year": "2026"
+    },
+    {
+      "pmid": "42315364",
+      "title": "Programmable mycolysins expand the antimicrobial toolkit against mycobacteria",
+      "authors": "S\u00e3o-Jos\u00e9 C, Pimentel M",
+      "journal": "Trends Biotechnol",
+      "year": "2026"
+    }
+  ],
+  "_meta": {
+    "disease": "tuberculosis",
+    "target": "I6Y4D2",
+    "num_peptides": 3,
+    "elapsed_seconds": 86.74,
+    "steps_completed": 7
+  }
+}

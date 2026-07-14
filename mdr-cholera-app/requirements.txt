@@ -18,3 +18,7 @@ pytest-cov>=4.1.0
 
 # Utilities
 pathlib>=1.0.1
+
+# Swarm Framework Data Contracts & Telemetry
+pydantic>=2.0.0
+duckdb>=0.9.0

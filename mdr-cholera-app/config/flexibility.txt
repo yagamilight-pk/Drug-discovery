@@ -1,0 +1,3 @@
+# Flexibility Targets - coordinating loops for docking binding pocket
+Lys31
+Lys230

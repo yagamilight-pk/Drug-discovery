@@ -1,0 +1,16 @@
+{
+  "reference_controls": [
+    {
+      "name": "Sulisobenzone",
+      "type": "small-molecule",
+      "target": "$TARGET",
+      "binding_affinity_kcal_mol": -5.2
+    },
+    {
+      "name": "ReferenceLigand",
+      "type": "small-molecule",
+      "target": "$TARGET",
+      "binding_affinity_kcal_mol": -4.8
+    }
+  ]
+}
