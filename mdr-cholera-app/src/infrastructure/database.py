@@ -128,7 +128,7 @@ class ThreadSafeTelemetryDB:
         if sql_path.exists():
             try:
                 ddl = sql_path.read_text(encoding="utf-8")
-                con.executescript(ddl)
+                con.execute(ddl)
                 logger.info("DuckDB schema initialized from %s", sql_path)
             except Exception as e:
                 logger.warning("Schema init from file failed: %s — using inline DDL", e)
@@ -138,7 +138,7 @@ class ThreadSafeTelemetryDB:
 
     def _init_schema_inline(self, con: Any) -> None:
         """Inline DDL fallback."""
-        con.executescript("""
+        con.execute("""
             CREATE TABLE IF NOT EXISTS telemetry_runs (
                 run_id VARCHAR PRIMARY KEY,
                 disease VARCHAR,
