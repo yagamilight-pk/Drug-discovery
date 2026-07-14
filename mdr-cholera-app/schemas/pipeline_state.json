@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PipelineState",
+  "description": "Tracks the state of a pipeline run across all 7 steps",
+  "type": "object",
+  "required": ["run_id", "disease", "target", "status", "steps"],
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^run_[0-9]{8}_[0-9]{6}$"},
+    "disease": {"type": "string"},
+    "target": {"type": "string"},
+    "num_peptides": {"type": "integer", "minimum": 1, "maximum": 20},
+    "status": {"type": "string", "enum": ["pending", "running", "complete", "failed"]},
+    "started_at": {"type": "number"},
+    "finished_at": {"type": ["number", "null"]},
+    "current_step": {"type": ["string", "null"]},
+    "steps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "enum": ["pending", "running", "complete", "failed", "skipped"]},
+          "started_at": {"type": ["number", "null"]},
+          "finished_at": {"type": ["number", "null"]},
+          "error": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "llm_model_used": {"type": "string"},
+    "elapsed_seconds": {"type": "number"}
+  }
+}

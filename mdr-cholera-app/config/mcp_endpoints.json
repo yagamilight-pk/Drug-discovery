@@ -1,0 +1,61 @@
+{
+  "research_databases": {
+    "pubmed": {
+      "base_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "api_key_env": "PUBMED_API_KEY",
+      "rate_limit_rpm": 10,
+      "free_tier": true
+    },
+    "biorxiv": {
+      "base_url": "https://api.biorxiv.org/details/biorxiv/",
+      "api_key_env": "",
+      "rate_limit_rpm": 30,
+      "free_tier": true
+    },
+    "chembl": {
+      "base_url": "https://www.ebi.ac.uk/chembl/api/data/",
+      "api_key_env": "",
+      "rate_limit_rpm": 60,
+      "free_tier": true
+    },
+    "open_targets": {
+      "base_url": "https://api.platform.opentargets.org/api/v4/graphql",
+      "api_key_env": "",
+      "rate_limit_rpm": 60,
+      "free_tier": true
+    },
+    "clinical_trials": {
+      "base_url": "https://clinicaltrials.gov/api/v2/studies",
+      "api_key_env": "",
+      "rate_limit_rpm": 30,
+      "free_tier": true
+    }
+  },
+  "computational_apis": {
+    "eden": {
+      "base_url": "https://api.basecamp-research.com/v1/",
+      "api_key_env": "EDEN_API_KEY",
+      "description": "Peptide generation and immunogenicity prediction",
+      "free_tier": "check"
+    },
+    "boltz": {
+      "base_url": "https://api.boltz.bio/v1/",
+      "api_key_env": "BOLTZ_API_KEY",
+      "description": "Structure prediction and docking",
+      "free_tier": "check"
+    },
+    "inductive_bio": {
+      "base_url": "https://api.inductive.bio/v1/",
+      "api_key_env": "INDUCTIVE_BIO_API_KEY",
+      "description": "ADMET property prediction",
+      "free_tier": "check"
+    }
+  },
+  "local_tools": {
+    "rdkit": {"check_command": "python -c \"from rdkit import Chem\"", "required": false},
+    "biopython": {"check_command": "python -c \"from Bio import SeqIO\"", "required": false},
+    "autodock_vina": {"check_command": "vina --version", "required": false},
+    "gromacs": {"check_command": "gmx --version", "required": false},
+    "alphafold2": {"check_command": "python -c \"import alphafold\"", "required": false}
+  }
+}

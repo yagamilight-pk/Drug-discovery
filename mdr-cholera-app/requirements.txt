@@ -1,0 +1,20 @@
+# Core dependencies
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Bioinformatics (optional — graceful fallback if missing)
+# rdkit-pypi>=2023.9.1
+biopython>=1.83
+
+# Document generation
+python-docx>=1.1.0
+
+# Database
+# SQLite is built-in to Python
+
+# Testing
+pytest>=8.0.0
+pytest-cov>=4.1.0
+
+# Utilities
+pathlib>=1.0.1

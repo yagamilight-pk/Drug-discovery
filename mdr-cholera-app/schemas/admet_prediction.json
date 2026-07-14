@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ADMETPrediction",
+  "description": "Schema for ADMET screening results from Step 6",
+  "type": "object",
+  "required": ["peptide_id", "overall_score"],
+  "properties": {
+    "peptide_id": {"type": "string"},
+    "sequence": {"type": "string"},
+    "absorption": {"type": "string", "enum": ["Good", "Moderate", "Poor"]},
+    "distribution": {"type": "string"},
+    "metabolism": {"type": "string"},
+    "excretion": {"type": "string"},
+    "toxicity": {"type": "string", "enum": ["Low", "Moderate", "High"]},
+    "oral_bioavailability": {"type": "number", "minimum": 0, "maximum": 1},
+    "overall_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "gut_delivery_feasible": {"type": "boolean"},
+    "recommendation": {"type": "string"},
+    "source": {"type": "string"}
+  }
+}

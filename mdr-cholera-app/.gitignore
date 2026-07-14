@@ -1,0 +1,50 @@
+# Environment
+.env.local
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data & Results (large files)
+mdr_cholera_results/
+data/*.db
+*.pdb
+*.pdbqt
+*.xtc
+*.trr
+*.gro
+
+# AlphaFold weights (very large)
+alphafold_weights/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Firebase credentials (NEVER commit)
+*-firebase-adminsdk-*.json
+service-account*.json

@@ -1,0 +1,30 @@
+{
+  "primary": {
+    "type": "sqlite",
+    "path": "./data/pipeline.db",
+    "description": "Main pipeline database (runs, steps, LLM logs)"
+  },
+  "results": {
+    "type": "json_files",
+    "path": "./mdr_cholera_results",
+    "description": "Per-run result files and snapshots"
+  },
+  "backup": {
+    "enabled": true,
+    "interval_hours": 24,
+    "max_backups": 7,
+    "backup_dir": "./data/backups"
+  },
+  "firebase": {
+    "enabled": false,
+    "project_id_env": "FIREBASE_PROJECT_ID",
+    "service_account_env": "FIREBASE_SERVICE_ACCOUNT_PATH",
+    "description": "Optional cloud storage (enable when Firebase is configured)"
+  },
+  "google_drive": {
+    "enabled": false,
+    "folder_id_env": "GOOGLE_DRIVE_FOLDER_ID",
+    "oauth_credentials_env": "GOOGLE_OAUTH_CREDENTIALS_PATH",
+    "description": "Optional paper upload to Google Drive"
+  }
+}

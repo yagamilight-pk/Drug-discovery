@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResearchPaper",
+  "description": "Schema for auto-generated research paper metadata",
+  "type": "object",
+  "required": ["title", "generated_at", "sections"],
+  "properties": {
+    "title": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "pipeline_version": {"type": "string"},
+    "disease": {"type": "string"},
+    "target": {"type": "string"},
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {"type": "string"},
+          "level": {"type": "integer", "minimum": 1, "maximum": 3},
+          "content": {"type": "string"}
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "headers": {"type": "array", "items": {"type": "string"}},
+          "rows": {"type": "array", "items": {"type": "array"}}
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "docx_path": {"type": ["string", "null"]},
+        "html_path": {"type": ["string", "null"]},
+        "pdf_path": {"type": ["string", "null"]}
+      }
+    },
+    "citations_count": {"type": "integer"},
+    "word_count": {"type": "integer"}
+  }
+}

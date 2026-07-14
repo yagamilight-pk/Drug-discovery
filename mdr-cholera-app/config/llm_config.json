@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "name": "gemini-1.5-flash",
+      "provider": "google",
+      "api_key_env": "GEMINI_API_KEY",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+      "max_tokens_per_minute": 400000,
+      "max_requests_per_minute": 60,
+      "context_window": 1000000,
+      "priority": 1
+    },
+    {
+      "name": "claude-3.5-haiku",
+      "provider": "anthropic",
+      "api_key_env": "CLAUDE_API_KEY",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "max_tokens_per_minute": 10000,
+      "max_requests_per_minute": 5,
+      "context_window": 200000,
+      "priority": 2
+    },
+    {
+      "name": "gpt-3.5-turbo",
+      "provider": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "max_tokens_per_minute": 5000,
+      "max_requests_per_minute": 3,
+      "context_window": 4096,
+      "priority": 3
+    },
+    {
+      "name": "llama2-70b",
+      "provider": "ollama",
+      "api_key_env": "",
+      "endpoint": "http://localhost:11434/api/generate",
+      "max_tokens_per_minute": 0,
+      "max_requests_per_minute": 0,
+      "context_window": 4096,
+      "priority": 4,
+      "is_local": true
+    }
+  ],
+  "quota_threshold": 0.80,
+  "fallback_order": ["gemini-1.5-flash", "claude-3.5-haiku", "gpt-3.5-turbo", "llama2-70b"]
+}

@@ -1,0 +1,35 @@
+{
+  "peptide_sequence": {
+    "min_length": 5,
+    "max_length": 60,
+    "allowed_chars": "ACDEFGHIKLMNPQRSTVWY",
+    "require_positive_charge": true,
+    "min_positive_residues": 1
+  },
+  "binding_affinity": {
+    "type": "float",
+    "unit": "kcal/mol",
+    "min": -15.0,
+    "max": 0.0,
+    "strong_threshold": -7.0,
+    "moderate_threshold": -5.0
+  },
+  "admet_score": {
+    "type": "float",
+    "min": 0.0,
+    "max": 1.0,
+    "excellent_threshold": 0.8,
+    "good_threshold": 0.6,
+    "pass_threshold": 0.5
+  },
+  "pdb_structure": {
+    "extensions": [".pdb", ".ent"],
+    "min_atoms": 10
+  },
+  "pipeline_config": {
+    "required_fields": ["disease", "target", "num_peptides"],
+    "num_peptides_range": [1, 20],
+    "supported_diseases": ["cholera"],
+    "supported_targets": ["tcpA", "ctxAB", "mshA", "acrAB", "marA", "tolC"]
+  }
+}
